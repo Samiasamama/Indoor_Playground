@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.bg {
+            background-color: #D2EBD3;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .bar {
+            background-color: #293F02;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 20px;
+            gap: 15px;
+        }
+
+        .homebtn,
+        .userbtn,
+        .bellbtn {
+            background-size: cover;
+            background-color: #293F02;
+            background-repeat: no-repeat;
+            height: 40px;
+            width: 40px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .homebtn {
+            background-image: url("../CSS/image/home.png");
+        }
+
+        .userbtn {
+            background-image: url("../CSS/image/user.png");
+        }
+
+        .bellbtn {
+            background-image: url("../CSS/image/bell.png");
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .container {
+            background: #D7E0C5;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 10px;
+            width: 40%;
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+        }
+
+        .right-panel {
+            background: #D7E0C5;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 10px;
+            width: 60%;
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .panel-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .panel-section h3 {
+            color: #4E7800;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #4E7800;
+            padding-bottom: 5px;
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #4E7800;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .action-btn:hover {
+            background-color: #3e5f0f;
+        }
+
+        .review-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .review-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #a3a3a3;
+            border-radius: 8px;
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-review-btn {
+            align-self: flex-end;
+            background-color: #4E7800;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .submit-review-btn:hover {
+            background-color: #3e5f0f;
+        }
+
+        
+
+        .existing-reviews {
+            margin-top: 10px;
+        }
+
+        .existing-reviews h4 {
+            color: #4E7800;
+            margin-bottom: 10px;
+        }
+
+        .review-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 3px solid #4E7800;
+        }
+
+        .review-date {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .item-list {
+            list-style-type: none;
+        }
+
+        .item-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        h2 {
+            text-align: center;
+            color: #4E7800;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #a3a3a3;
+            border-radius: 8px;
+        }
+
+        .full-width {
+            grid-column: span 3;
+        }
+
+        button {
+            grid-column: span 3;
+            padding: 12px;
+            background-color: #4E7800;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #3e5f0f;
+        }
+
+            .log
+            {
+                 grid-column: span 3;
+            padding: 12px;
+            background-color: #e40707;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            }
+            .log:hover{
+                 background-color: #6e0909;
+            }
+
+    </style>
+</head>
+
+<body class="bg">
+    <div class="bar">
+        <button class="homebtn" onclick="goHome()"></button>
+        <button class="bellbtn" onclick="goNtf()"></button>
+        <button class="userbtn" onclick="goUsr()"></button>
+    </div>
+
+    <div class="content-wrapper" action="../../controller/profileController.php" model="POST">
+        <div class="container">
+            <h2>Update Your Profile</h2>
+            <form id="profileForm" >
+                <div>
+                    <label for="ufname">First Name</label>
+                    <input type="text" id="ufname" name="ufname" required>
+                </div>
+                <div>
+                    <label for="umname">Middle Name</label>
+                    <input type="text" id="umname" name="umname">
+                </div>
+                <div>
+                    <label for="ulname">Last Name</label>
+                    <input type="text" id="ulname" name="ulname" required>
+                </div>
+
+                <div>
+                    <label for="ucity">City</label>
+                    <input type="text" id="ucity" name="ucity" required>
+                </div>
+                <div>
+                    <label for="upostalCode">Postal Code</label>
+                    <input type="text" id="upostalCode" name="upostalCode" required>
+                </div>
+                <div>
+                    <label for="ustreetNo">Street No</label>
+                    <input type="text" id="ustreetNo" name="ustreetNo" required>
+                </div>
+
+                <div>
+                    <label for="ustreetName">Street Name</label>
+                    <input type="text" id="ustreetName" name="ustreetName" required>
+                </div>
+                <div>
+                    <label for="uapartmentName">Apartment Name</label>
+                    <input type="text" id="uapartmentName" name="uapartmentName">
+                </div>
+                <div>
+                    <label for="uemail">Email</label>
+                    <input type="uemail" id="uemail" name="uemail" required>
+                </div>
+
+                <div class="full-width">
+                    <label for="phn">Phone No</label>
+                    <input type="tel" id="phn" name="phn" required>
+                </div>
+
+                <div class="full-width">
+                    <label for="upass">Password</label>
+                    <input type="password" id="upass" name="upass" placeholder="Leave blank to keep current password">
+                </div>
+
+                <div class="full-width">
+                    <label for="ucpass">Confirm Password</label>
+                    <input type="password" id="ucpass" name="ucpass" placeholder="Leave blank to keep current password">
+                </div>
+
+                <button type="submit">Update Profile</button>
+                <button class="log" onclick="goLog()">logout</button>
+            </form>
+        </div>
+
+        <div class="right-panel">
+            <div class="panel-section">
+                <h3>Quick Actions</h3>
+                <button class="action-btn" onclick="applyHealthWaiver()">Apply for Health Waiver</button>
+                <button class="action-btn" onclick="purchaseMembership()">Purchase Membership</button>
+            </div>
+
+            <div class="panel-section">
+                <h3>Your Reviews</h3>
+                <div class="review-box">
+                    <div class="existing-reviews">
+                        <h4>Your Previous Reviews</h4>
+                        <div id="reviewsList">
+                            <div class="review-item">
+                                <p>No reviews submitted yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="review-form">
+                        <textarea class="review-textarea" placeholder="Write your review here..." id="reviewText"></textarea>
+                        <button class="submit-review-btn" onclick="submitReview()">Submit Review</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>Available Health Waivers</h3>
+                <ul class="item-list">
+                    <li>Basic Health Waiver</li>
+                    <li>Premium Health Waiver</li>
+                    <li>Family Health Waiver</li>
+                </ul>
+            </div>
+
+            <div class="panel-section">
+                <h3>Available Memberships</h3>
+                <ul class="item-list">
+                    <li>Monthly Membership - $29.99</li>
+                    <li>Annual Membership - $299.99</li>
+                    <li>Family Membership - $499.99</li>
+                </ul>
+            </div>
+
+            <div class="panel-section">
+                <h3>Your Bookings</h3>
+                <ul class="item-list" id="userBookings">
+                    <li>No bookings found</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = '../HTML/userDashborad.html';
+        }
+        function goUsr() {
+            window.location.href = '../HTML/profile.html';
+        }
+        function goNtf() {
+            window.location.href = '../HTML/notification.html';
+        }
+        function goLog() {
+            window.location.href = '../../controller/logout.php';
+        }
+     
+
+  
+
+        
+       
+          
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Notification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.bg {
+            background-color: #D2EBD3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            font-family: Arial, sans-serif;
+        }
+
+        .bar {
+            background-color: #293F02;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 20px;
+            gap: 15px;
+        }
+
+        .homebtn,
+        .userbtn,
+        .bellbtn {
+            background-size: cover;
+            background-color: #293F02;
+            background-repeat: no-repeat;
+            height: 40px;
+            width: 40px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .homebtn {
+            background-image: url("../CSS/image/home.png");
+        }
+
+        .userbtn {
+            background-image: url("../CSS/image/user.png");
+        }
+
+        .bellbtn {
+            background-image: url("../CSS/image/bell.png");
+        }
+
+        #notification-container {
+            padding: 20px;
+            width: 80%;
+        }
+
+        .notification-card {
+            background-color: #fff;
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #aaa;
+            border-radius: 8px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .notification-card strong {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body class="bg">
+    <div class="bar">
+        <button class="homebtn" onclick="goHome()"></button>
+        <button class="bellbtn" onclick="goNtf()"></button>
+        <button class="userbtn" onclick="goUsr()"></button>
+    </div>
+
+    <div id="notification-container">
+        <!-- Notifications will appear here -->
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = '../HTML/userDashborad.html';
+        }
+
+        function goUsr() {
+            window.location.href = '../HTML/profile.html';
+        }
+
+        function goNtf() {
+            window.location.href = '../HTML/notification.html';
+        }
+
+        window.onload = function () {
+            fetch('../../model/noitificationModel.php') // Ensure the path is correct
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.getElementById('notification-container');
+                    if (data.length === 0) {
+                        container.innerHTML = "<p>No notifications found.</p>";
+                        return;
+                    }
+
+                    data.forEach(notification => {
+                        const card = document.createElement('div');
+                        card.className = 'notification-card';
+                        card.innerHTML = `
+                            <strong>Notification:</strong> ${notification.CONTENT || "N/A"}
+                        `;
+                        container.appendChild(card);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error fetching notifications:', error);
+                    document.getElementById('notification-container').innerHTML =
+                        "<p style='color:red;'>Failed to load notifications.</p>";
+                });
+        };
+    </script>
+</body>
+
+</html>

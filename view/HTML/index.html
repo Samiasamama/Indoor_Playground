@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title></title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../CSS/index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg">
+
+    <h1 class="h">Akrever Indoor Games World</h1>
+    <div class="dfrm">
+        <div id="errorBox" style="text-align:center; color:red; font-weight:bold;">
+
+        </div>
+        <form action="../../controller/indexController.php" method="post" class="frm">
+            <table align="center" >
+                <div >
+                <tr>
+                    <td align="left" colspan="2"><label for="fname">First Name</label></td>
+                    <td align="left" colspan="2"><label for="mname">Middle Name</label></td>
+                    <td align="left" colspan="2"><label for="lname">Last Name</label></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><input type="text" id="fname" name="fname" placeholder="enter first name"></td>
+                    <td colspan="2"><input type="text" id="mname" name="mname" placeholder="enter middle name"></td>
+                    <td colspan="2"><input type="text" id="lname" name="lname" placeholder="enter last name"></td>
+                </tr>
+
+
+                <tr>
+                    <td align="left" colspan="2"><label for="city">City</label></td>
+                    <td align="left" colspan="2"><label for="postalCode">Postal Code</label></td>
+                    <td align="left" colspan="2"><label for="streetNo">Street No</label></td>
+                </tr>
+                <tr>
+                    <td colspan="2"><input type="text" id="city" name="city" placeholder="enter city"></td>
+                    <td colspan="2"><input type="text" id="postalCode" name="postalCode"
+                            placeholder="enter postal code"></td>
+                    <td colspan="2"><input type="text" id="streetNo" name="streetNo" placeholder="enter street no"></td>
+                </tr>
+
+
+                <tr>
+                    <td align="left" colspan="3"><label for="streetName">Street Name</label></td>
+                    <td align="left" colspan="3"><label for="">Apartment Name</label></td>
+                </tr>
+                <tr>
+                    <td colspan="3"><input type="text" id="streetName" name="streetName"
+                            placeholder="enter street name"></td>
+                    <td colspan="3"><input type="text" id="apartmentName" name="apartmentName"
+                            placeholder="enter apartment name"></td>
+                </tr>
+                <tr>
+                    <td align="left" colspan="6"><label for="email">Email</label></td>
+                </tr>
+                <tr>
+                    <td colspan="6"><input type="email" id="email" name="email" placeholder="enter your email"></td>
+                </tr>
+                <tr>
+                    <td align="left" colspan="6"><label for="phn">Phone No</label></td>
+                </tr>
+                <tr>
+                    <td colspan="6"><input type="tel" id="phn" name="phn" placeholder="enter your phone no"></td>
+                </tr>
+
+
+                 <tr>
+                    <td align="left" colspan="6"><label for="phn">Password</label></td>
+                </tr>
+                <tr>
+                    <td colspan="6"><input style="width: 97%;" type="password" id="pass" name="pass" placeholder="enter your password"></td>
+                </tr>
+
+                
+                 <tr>
+                    <td align="left" colspan="6"><label for="cpass">Confirm Password</label></td>
+                </tr>
+                <tr>
+                    <td colspan="6"><input style="width: 97%;"type="password" id="cpass" name="cpass" placeholder="re enter your password"></td>
+                </tr>
+
+                <tr>
+                       <td colspan="6"> <button type="submit" id="register" name="register" value="register">Register</button></td>
+                </tr>
+
+
+             </div>
+            </table>
+            <a style="color: black; display: block; text-align: center; margin-top: 10px;" href="login.html">Go to login page</a>
+
+              
+        </form>
+
+    </div>
+    <script src="../JS/index.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Available Slots</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .bg {
+            background-color: #D2EBD3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .bar {
+            background-color: #293F02;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 20px;
+            gap: 15px;
+        }
+
+        .homebtn,
+        .userbtn,
+        .bellbtn {
+            background-size: cover;
+            background-color: #293F02;
+            background-repeat: no-repeat;
+            height: 40px;
+            width: 40px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .homebtn {
+            background-image: url("../CSS/image/home.png");
+        }
+
+        .userbtn {
+            background-image: url("../CSS/image/user.png");
+        }
+
+        .bellbtn {
+            background-image: url("../CSS/image/bell.png");
+        }
+
+        .slot-box {
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: white;
+            width: 80%;
+            max-width: 500px;
+        }
+
+        .book-btn {
+            background-color: #293F02;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .book-btn:hover {
+            background-color: #3e5f0f;
+        }
+
+        h2 {
+            margin: 20px 0;
+            color: #293F02;
+        }
+
+        #slotContainer {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body class="bg">
+    <div class="bar">
+        <button class="homebtn" onclick="goHome()"></button>
+        <button class="bellbtn" onclick="goNtf()"></button>
+        <button class="userbtn" onclick="goUsr()"></button>
+    </div>
+
+    <h2>Available Slots</h2>
+    <div id="slotContainer">Loading slots...</div>
+
+    <script>
+        function goHome() {
+            window.location.href = '../HTML/userDashborad.html';
+        }
+        function goUsr() {
+            window.location.href = '../HTML/profile.html';
+        }
+        function goNtf() {
+            window.location.href = '../HTML/notification.html'
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const activityId = urlParams.get('activity_id');
+
+        if (activityId) {
+            fetch('../../controller/saveActivitySession.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ activity_id: activityId })
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        console.log('Activity ID saved in session');
+                        loadSlots();
+                    } else {
+                        console.error('Failed to save activity_id');
+                        document.getElementById('slotContainer').textContent = 'Failed to save activity selection.';
+                    }
+                })
+                .catch(err => {
+                    console.error('Error saving activity_id:', err);
+                    document.getElementById('slotContainer').textContent = 'Error saving activity selection.';
+                });
+        } else {
+            console.error('No activity_id in URL');
+            document.getElementById('slotContainer').textContent = 'No activity selected.';
+        }
+
+        function loadSlots() {
+            fetch('../../controller/slotController.php')
+                .then(response => response.json())
+                .then(slots => {
+                    const container = document.getElementById('slotContainer');
+                    container.innerHTML = '';
+
+                    if (!slots.length) {
+                        container.textContent = 'No slots available.';
+                        return;
+                    }
+
+                    slots.forEach(slot => {
+                        const div = document.createElement('div');
+                        div.className = 'slot-box';
+                        div.innerHTML = `
+                            <p><strong>Start:</strong> ${slot.START_TIME}</p>
+                            <p><strong>End:</strong> ${slot.END_TIME}</p>
+                            <button class="book-btn" data-slotid="${slot.SLOT_ID}">Book Slot</button>
+                        `;
+                        container.appendChild(div);
+                    });
+
+                    document.querySelectorAll('.book-btn').forEach(btn => {
+                        btn.addEventListener('click', function () {
+                            const slotId = this.getAttribute('data-slotid');
+
+                            fetch('../../controller/saveSlotSession.php', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ slot_id: slotId })
+                            })
+                                .then(res => res.json())
+                                .then(data => {
+                                    if (data.status === 'success') {
+                                        window.location.href = '../HTML/payment.html';
+                                    } else {
+                                        alert("Error saving slot");
+                                    }
+                                });
+                        });
+                    });
+                })
+                .catch(err => {
+                    console.error('Failed to load slots:', err);
+                    document.getElementById('slotContainer').textContent = 'Failed to load slots.';
+                });
+        }
+    </script>
+</body>
+
+</html>

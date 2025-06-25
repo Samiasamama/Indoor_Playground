@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Notification</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        .bg {
+            background-color: #D2EBD3;
+            display: flex;
+            flex-direction: column;
+            /* stack .bar and .card-container vertically */
+            align-items: center;
+            width: 100%;
+        }
+
+        .bar {
+            background-color: #293F02;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 20px;
+            gap: 15px;
+            /* Space between buttons */
+        }
+
+        .homebtn,
+        .userbtn,
+        .bellbtn {
+            background-size: cover;
+            background-color: #293F02;
+            background-repeat: no-repeat;
+            height: 40px;
+            width: 40px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .homebtn {
+            background-image: url("../CSS/image/home.png");
+        }
+
+        .userbtn {
+            background-image: url("../CSS/image/user.png");
+        }
+
+        .bellbtn {
+            background-image: url("../CSS/image/bell.png");
+        }
+    </style>
+
+</head>
+
+<body class="bg">
+
+    <div class="bar">
+        <button class="homebtn" onclick="goHome()"></button>
+        <button class="bellbtn" onclick="goNtf()"></button>
+        <button class="userbtn" onclick="goUsr()"></button>
+    </div>
+
+
+
+    <script>
+        function goHome() {
+            window.location.href = '../HTML/userDashborad.html';
+        }
+        function goUsr() {
+            window.location.href = '../HTML/profile.html';
+        }
+        function goNtf() {
+            window.location.href = '../HTML/notification.html'
+        }
+    </script>
+</body>
+
+</html>

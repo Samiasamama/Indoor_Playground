@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Payment System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .bg {
+            background-color: #D2EBD3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        .bar {
+            background-color: #293F02;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-right: 20px;
+            gap: 15px;
+        }
+
+        .homebtn,
+        .userbtn,
+        .bellbtn {
+            background-size: cover;
+            background-color: #293F02;
+            background-repeat: no-repeat;
+            height: 40px;
+            width: 40px;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .homebtn {
+            background-image: url("../CSS/image/home.png");
+        }
+
+        .userbtn {
+            background-image: url("../CSS/image/user.png");
+        }
+
+        .bellbtn {
+            background-image: url("../CSS/image/bell.png");
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(41, 63, 2, 0.3);
+            width: 360px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        h2 {
+            color: #293F02;
+            margin-bottom: 20px;
+        }
+
+        .cards {
+           
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1;
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .card.selected {
+            border-color: #293F02;
+            box-shadow: 0 0 10px #3e5f0f;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #293F02;
+        }
+
+        button.payment-btn {
+            background-color: #293F02;
+            color: white;
+            border: none;
+            padding: 12px 0;
+            font-size: 18px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button.payment-btn:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        button.payment-btn:hover:not(:disabled) {
+            background-color: #3e5f0f;
+        }
+    </style>
+</head>
+
+<body class="bg">
+    <div class="bar">
+        <button class="homebtn" onclick="goHome()"></button>
+        <button class="bellbtn" onclick="goNtf()"></button>
+        <button class="userbtn" onclick="goUsr()"></button>
+    </div>
+
+    <div class="container" style="margin-top: 200px;">
+        <h2>Choose Payment Method</h2>
+
+        <div class="cards">
+            <div class="card" id="cardMethod" tabindex="0" data-method="1">
+                <h3>Banking Card</h3>
+                <p>Use your credit or debit card securely.</p>
+            </div>
+            <div class="card" id="mobileMethod" tabindex="0" data-method="2">
+                <h3>Mobile Banking</h3>
+                <p>Pay conveniently via mobile payment apps.</p>
+            </div>
+        </div>
+
+        <button id="proceedBtn" class="payment-btn" disabled>Proceed</button>
+    </div>
+
+    <script>
+    function goHome() {
+        window.location.href = '../HTML/userDashborad.html';
+    }
+
+    function goUsr() {
+        window.location.href = '../HTML/profile.html';
+    }
+
+    function goNtf() {
+        window.location.href = '../HTML/notification.html';
+    }
+
+    const cards = document.querySelectorAll('.card');
+    let selectedMethodId = null;
+    const proceedBtn = document.getElementById('proceedBtn');
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            cards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedMethodId = card.dataset.method;
+            proceedBtn.disabled = false;
+        });
+        card.addEventListener('keydown', (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                card.click();
+            }
+        });
+    });
+
+    proceedBtn.addEventListener('click', () => {
+        if (!selectedMethodId) {
+            alert('Please select a payment method first.');
+            return;
+        }
+
+        const paymentData = {
+            amount: 1500,
+            method_id: parseInt(selectedMethodId),
+            status_id: 2 // initially not paid
+        };
+
+        // Step 1: Save payment data to session
+        fetch('../../controller/savePaymentElement.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(paymentData)
+        })
+        .then(res => res.json())
+        .then(resp => {
+            if (resp.status === 'success') {
+                // Step 2: Insert into DB
+                return fetch('../../controller/paymentController.php', {
+                    method: 'POST'
+                });
+            } else {
+                throw new Error(resp.message || 'Saving to session failed');
+            }
+        })
+        .then(res => res.json())
+        .then(resp => {
+            if (resp.status === 'success') {
+                alert('✅ Payment successfully processed!');
+                localStorage.removeItem('paymentData');
+                window.location.href = 'userDashborad.html';
+            } else {
+                alert('❌ Payment failed: ' + resp.message);
+            }
+        })
+        .catch(err => {
+            alert('⚠️ Error: ' + err.message);
+        });
+    });
+</script>
+
+</body>
+
+</html>
